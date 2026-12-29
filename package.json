@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@netlify/blobs": "^7.0.0"
+  },
+  "name": "configurateur-dh",
+  "private": true,
+  "type": "module"
+}

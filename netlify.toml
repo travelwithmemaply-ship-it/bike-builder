@@ -1,0 +1,26 @@
+# Configurateur DH sur Netlify
+# Site statique à la racine + fonction serveur dans netlify/functions/.
+# Aucune commande de build : les fichiers sont publiés tels quels,
+# Netlify installe la dépendance @netlify/blobs depuis package.json.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# L'API de la communauté (pseudo, publications, likes, commentaires).
+[[redirects]]
+  from = "/api/actions"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+# Images et vidéo du site : cache long, elles ne changent pas.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
