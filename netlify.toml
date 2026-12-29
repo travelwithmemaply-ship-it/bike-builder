@@ -1,20 +1,14 @@
 # Configurateur DH sur Netlify
 # Site statique à la racine + fonction serveur dans netlify/functions/.
-# Aucune commande de build : les fichiers sont publiés tels quels,
-# Netlify installe la dépendance @netlify/blobs depuis package.json.
+# IMPORTANT : aucun redirect /api/actions ici. La fonction api.mjs déclare
+# déjà sa route avec config.path = "/api/actions" ; avec ce réglage, elle
+# n'existe PAS à /.netlify/functions/api, donc un redirect vers cette
+# adresse envoie toutes les requêtes sur un 404.
 
 [build]
   publish = "."
   functions = "netlify/functions"
 
-# L'API de la communauté (pseudo, publications, likes, commentaires).
-[[redirects]]
-  from = "/api/actions"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
-
-# Images et vidéo du site : cache long, elles ne changent pas.
 [[headers]]
   for = "/assets/*"
   [headers.values]
